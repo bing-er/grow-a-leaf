@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf1e8">
+  <meta name="description" content="Draw a line down a leaf, then watch a branching network grow from your stroke.">
+  <title>Grow a Leaf · Botanical Sketchbook</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./"><span class="wordmark-icon" aria-hidden="true"></span> Botanical Sketchbook</a>
+    <a class="quiet-link" href="#how-it-grows">How it grows</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">AN INTERACTIVE LEAF STUDY</p>
+      <h1 id="title">Grow a <em>leaf.</em></h1>
+      <p class="hero-copy">Draw a single vein. Watch the rest grow from your line.</p>
+    </section>
+
+    <section class="workbench" aria-label="Leaf drawing studio">
+      <figure class="specimen">
+        <div class="stage" id="stage">
+          <canvas id="leaf" aria-label="Leaf sketch canvas" aria-describedby="draw-hint">
+            This sketch needs a browser with canvas support.
+          </canvas>
+          <div class="stage-caption" aria-hidden="true"><span class="stage-dot"></span><span id="stage-state">Ready to draw</span></div>
+          <div class="stage-label" id="stage-shape" aria-hidden="true">Oval leaf</div>
+        </div>
+        <figcaption id="draw-hint">Draw inside the outline from the base toward the tip, then lift to grow the side veins.</figcaption>
+      </figure>
+
+      <aside class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Your specimen</h2>
+        <section class="shape-controls" aria-labelledby="shape-label">
+          <h3 id="shape-label">Leaf shape</h3>
+          <div class="shape-buttons" role="group" aria-labelledby="shape-label">
+            <button type="button" data-shape="oval" aria-pressed="true">Oval</button>
+            <button type="button" data-shape="lance" aria-pressed="false">Lance</button>
+            <button type="button" data-shape="heart" aria-pressed="false">Heart</button>
+          </div>
+        </section>
+
+        <div class="status" aria-live="polite" aria-atomic="true">
+          <p class="status-title" id="status-title">Ready to draw</p>
+          <p id="status-detail">Start at the lower dot and draw toward the upper dot.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="example" class="action-primary">Try an example</button>
+          <div class="secondary-actions">
+            <button type="button" id="clear" disabled>Clear sketch</button>
+            <button type="button" id="replay" disabled>Replay growth</button>
+          </div>
+        </div>
+        <noscript><p class="no-js">Enable JavaScript to draw and grow a leaf.</p></noscript>
+      </aside>
+    </section>
+
+    <section id="how-it-grows" class="method" aria-labelledby="method-title">
+      <div>
+        <p class="eyebrow">FROM ONE LINE TO A NETWORK</p>
+        <h2 id="method-title">How it grows</h2>
+      </div>
+      <p>Your stroke becomes the midrib, the main vein of the leaf. Side veins emerge along your line, curve toward the edges, and sprout smaller veins. Try a straighter or more curved stroke and see what changes. This interactive sketch is inspired by leaf venation.</p>
+    </section>
+  </main>
+</body>
+</html>
